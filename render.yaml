@@ -1,0 +1,25 @@
+# Render配置文件
+# 用于自动部署到Render.com免费服务
+
+service: black-bear-api
+
+runtime: node
+
+buildCommand: npm install
+
+startCommand: npm start
+
+regions:
+  - singapore  # 新加坡节点，亚太地区访问较快
+
+env:
+  - key: NODE_ENV
+    value: production
+  - key: MONGODB_URI
+    sync: false  # 需要在Render控制台设置
+  - key: CLOUDINARY_CLOUD_NAME
+    sync: false  # 需要在Render控制台设置
+  - key: CLOUDINARY_API_KEY
+    sync: false
+  - key: CLOUDINARY_API_SECRET
+    sync: false
